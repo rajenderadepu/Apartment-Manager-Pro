@@ -1,0 +1,1323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apartment Manager Pro</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            background: white;
+            padding: 20px;
+            border-radius: 16px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        h1 {
+            color: #333;
+            font-size: 24px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .icon {
+            font-size: 28px;
+        }
+
+        .nav-tabs {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .nav-btn {
+            padding: 10px 20px;
+            border: none;
+            background: #f0f0f0;
+            color: #666;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .nav-btn:hover, .nav-btn.active {
+            background: #667eea;
+            color: white;
+        }
+
+        .section {
+            display: none;
+            animation: fadeIn 0.3s;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .card {
+            background: white;
+            border-radius: 16px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+
+        .card h2 {
+            color: #333;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            color: #555;
+            font-weight: 500;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: border-color 0.3s;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: #667eea;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #5568d3;
+            transform: translateY(-2px);
+        }
+
+        .btn-success {
+            background: #48bb78;
+            color: white;
+        }
+
+        .btn-danger {
+            background: #f56565;
+            color: white;
+        }
+
+        .btn-warning {
+            background: #ed8936;
+            color: white;
+        }
+
+        .btn-info {
+            background: #4299e1;
+            color: white;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .flat-card {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 20px;
+            border-radius: 12px;
+            border-left: 4px solid #667eea;
+        }
+
+        .flat-card h3 {
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .flat-info {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 5px;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-top: 10px;
+        }
+
+        .status-paid {
+            background: #c6f6d5;
+            color: #22543d;
+        }
+
+        .status-pending {
+            background: #feebc8;
+            color: #744210;
+        }
+
+        .status-overdue {
+            background: #fed7d7;
+            color: #742a2a;
+        }
+
+        .request-item {
+            background: #f7fafc;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            border-left: 4px solid #ed8936;
+        }
+
+        .request-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .request-type {
+            font-weight: 600;
+            color: #333;
+        }
+
+        .priority {
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .priority-high {
+            background: #fed7d7;
+            color: #c53030;
+        }
+
+        .priority-medium {
+            background: #feebc8;
+            color: #c05621;
+        }
+
+        .priority-low {
+            background: #c6f6d5;
+            color: #276749;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .stat-box {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .stat-number {
+            font-size: 32px;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .stat-label {
+            color: #666;
+            font-size: 14px;
+            margin-top: 5px;
+        }
+
+        .meeting-item {
+            background: #f7fafc;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+
+        .meeting-date {
+            color: #667eea;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 40px;
+            color: #999;
+        }
+
+        .empty-state .icon {
+            font-size: 48px;
+            margin-bottom: 15px;
+        }
+
+        .action-btns {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .action-btns .btn {
+            padding: 8px 16px;
+            font-size: 13px;
+        }
+
+        /* Expense & Visitor specific styles */
+        .expense-card {
+            background: linear-gradient(135deg, #fff5f5 0%, #fed7d7 100%);
+            border-left: 4px solid #e53e3e;
+        }
+
+        .income-card {
+            background: linear-gradient(135deg, #f0fff4 0%, #c6f6d5 100%);
+            border-left: 4px solid #38a169;
+        }
+
+        .visitor-card {
+            background: linear-gradient(135deg, #ebf8ff 0%, #bee3f8 100%);
+            border-left: 4px solid #3182ce;
+        }
+
+        .visitor-in {
+            background: #c6f6d5;
+            color: #22543d;
+        }
+
+        .visitor-out {
+            background: #e2e8f0;
+            color: #4a5568;
+        }
+
+        .expense-category {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            background: #e2e8f0;
+            color: #4a5568;
+        }
+
+        .summary-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+        }
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 20px;
+            text-align: center;
+        }
+
+        .summary-item h3 {
+            font-size: 24px;
+            margin-bottom: 5px;
+        }
+
+        .summary-item p {
+            opacity: 0.9;
+            font-size: 14px;
+        }
+
+        .filter-bar {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .filter-bar select, .filter-bar input {
+            width: auto;
+            min-width: 150px;
+        }
+
+        @media (max-width: 768px) {
+            .grid {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-tabs {
+                width: 100%;
+                justify-content: center;
+            }
+
+            header {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .filter-bar {
+                flex-direction: column;
+            }
+
+            .filter-bar select, .filter-bar input {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><span class="icon">🏢</span> Apartment Manager Pro</h1>
+            <div class="nav-tabs">
+                <button class="nav-btn active" onclick="showSection('dashboard')">📊 Dashboard</button>
+                <button class="nav-btn" onclick="showSection('flats')">🏠 Flats</button>
+                <button class="nav-btn" onclick="showSection('maintenance')">💰 Maintenance</button>
+                <button class="nav-btn" onclick="showSection('expenses')">📈 Expenses</button>
+                <button class="nav-btn" onclick="showSection('requests')">🔧 Requests</button>
+                <button class="nav-btn" onclick="showSection('visitors')">🚶 Visitors</button>
+                <button class="nav-btn" onclick="showSection('meetings')">📅 Meetings</button>
+            </div>
+        </header>
+
+        <!-- Dashboard Section -->
+        <div id="dashboard" class="section active">
+            <div class="stats-grid">
+                <div class="stat-box">
+                    <div class="stat-number" id="totalFlats">0</div>
+                    <div class="stat-label">Total Flats</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number" id="totalResidents">0</div>
+                    <div class="stat-label">Residents</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number" id="pendingRequests">0</div>
+                    <div class="stat-label">Pending Requests</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number" id="collectionRate">0%</div>
+                    <div class="stat-label">Collection Rate</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number" id="todayVisitors">0</div>
+                    <div class="stat-label">Today's Visitors</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number" id="monthExpenses">₹0</div>
+                    <div class="stat-label">This Month Expenses</div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2><span class="icon">🔔</span> Recent Activity</h2>
+                <div id="recentActivity">
+                    <div class="empty-state">
+                        <div class="icon">📋</div>
+                        <p>No recent activity</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Flats Section -->
+        <div id="flats" class="section">
+            <div class="card">
+                <h2><span class="icon">➕</span> Add New Flat</h2>
+                <form id="flatForm" onsubmit="addFlat(event)">
+                    <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));">
+                        <div class="form-group">
+                            <label>Flat Number *</label>
+                            <input type="text" id="flatNumber" placeholder="e.g., A-101" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Owner Name *</label>
+                            <input type="text" id="ownerName" placeholder="Owner full name" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Contact Number</label>
+                            <input type="tel" id="contactNumber" placeholder="Phone number">
+                        </div>
+                        <div class="form-group">
+                            <label>Email</label>
+                            <input type="email" id="email" placeholder="email@example.com">
+                        </div>
+                        <div class="form-group">
+                            <label>Flat Type</label>
+                            <select id="flatType">
+                                <option value="1BHK">1 BHK</option>
+                                <option value="2BHK">2 BHK</option>
+                                <option value="3BHK">3 BHK</option>
+                                <option value="4BHK">4 BHK</option>
+                                <option value="Penthouse">Penthouse</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Monthly Maintenance (₹)</label>
+                            <input type="number" id="maintenanceAmount" placeholder="Amount" value="3000">
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Add Flat</button>
+                </form>
+            </div>
+
+            <div class="card">
+                <h2><span class="icon">🏠</span> All Flats</h2>
+                <div id="flatsList" class="grid">
+                    <div class="empty-state">
+                        <div class="icon">🏠</div>
+                        <p>No flats added yet</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Maintenance Section -->
+        <div id="maintenance" class="section">
+            <div class="card">
+                <h2><span class="icon">💵</span> Generate Maintenance Bill</h2>
+                <form id="billForm" onsubmit="generateBill(event)">
+                    <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));">
+                        <div class="form-group">
+                            <label>Select Flat *</label>
+                            <select id="billFlat" required>
+                                <option value="">Choose flat...</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Month *</label>
+                            <input type="month" id="billMonth" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Amount (₹) *</label>
+                            <input type="number" id="billAmount" placeholder="Amount" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Due Date</label>
+                            <input type="date" id="dueDate">
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Generate Bill</button>
+                </form>
+            </div>
+
+            <div class="card">
+                <h2><span class="icon">📋</span> Maintenance Records</h2>
+                <div id="maintenanceList">
+                    <div class="empty-state">
+                        <div class="icon">📋</div>
+                        <p>No maintenance records</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Expenses Section (NEW) -->
+        <div id="expenses" class="section">
+            <div class="summary-box">
+                <div class="summary-grid">
+                    <div class="summary-item">
+                        <h3 id="totalIncome">₹0</h3>
+                        <p>Total Income</p>
+                    </div>
+                    <div class="summary-item">
+                        <h3 id="totalExpense">₹0</h3>
+                        <p>Total Expenses</p>
+                    </div>
+                    <div class="summary-item">
+                        <h3 id="netBalance">₹0</h3>
+                        <p>Net Balance</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2><span class="icon">➕</span> Add Transaction</h2>
+                <form id="expenseForm" onsubmit="addTransaction(event)">
+                    <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));">
+                        <div class="form-group">
+                            <label>Transaction Type *</label>
+                            <select id="transType" required onchange="toggleTransFields()">
+                                <option value="expense">Expense (Money Out)</option>
+                                <option value="income">Income (Money In)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Category *</label>
+                            <select id="expenseCategory" required>
+                                <option value="Maintenance">Maintenance</option>
+                                <option value="Electricity">Electricity Bill</option>
+                                <option value="Water">Water Bill</option>
+                                <option value="Security">Security Salary</option>
+                                <option value="Cleaning">Cleaning</option>
+                                <option value="Repairs">Repairs</option>
+                                <option value="Gardening">Gardening</option>
+                                <option value="Events">Events</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group" id="incomeCategoryGroup" style="display:none;">
+                            <label>Income Source</label>
+                            <select id="incomeCategory">
+                                <option value="Maintenance Collection">Maintenance Collection</option>
+                                <option value="Rent from Shops">Rent from Shops</option>
+                                <option value="Parking Fees">Parking Fees</option>
+                                <option value="Event Income">Event Income</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Amount (₹) *</label>
+                            <input type="number" id="transAmount" placeholder="Amount" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Date *</label>
+                            <input type="date" id="transDate" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Payment Method</label>
+                            <select id="paymentMethod">
+                                <option value="Cash">Cash</option>
+                                <option value="Bank Transfer">Bank Transfer</option>
+                                <option value="Check">Check</option>
+                                <option value="UPI">UPI</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Description</label>
+                        <textarea id="transDesc" placeholder="Enter details..."></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Add Transaction</button>
+                </form>
+            </div>
+
+            <div class="card">
+                <h2><span class="icon">📋</span> Transaction History</h2>
+                <div class="filter-bar">
+                    <select id="filterType" onchange="renderTransactions()">
+                        <option value="all">All Transactions</option>
+                        <option value="expense">Expenses Only</option>
+                        <option value="income">Income Only</option>
+                    </select>
+                    <select id="filterCategory" onchange="renderTransactions()">
+                        <option value="all">All Categories</option>
+                    </select>
+                    <input type="month" id="filterMonth" onchange="renderTransactions()">
+                </div>
+                <div id="expenseList">
+                    <div class="empty-state">
+                        <div class="icon">📈</div>
+                        <p>No transactions recorded</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Requests Section -->
+        <div id="requests" class="section">
+            <div class="card">
+                <h2><span class="icon">🔧</span> New Service Request</h2>
+                <form id="requestForm" onsubmit="addRequest(event)">
+                    <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));">
+                        <div class="form-group">
+                            <label>Flat Number *</label>
+                            <select id="requestFlat" required>
+                                <option value="">Choose flat...</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Service Type *</label>
+                            <select id="serviceType" required>
+                                <option value="Plumbing">Plumbing</option>
+                                <option value="Electrical">Electrical</option>
+                                <option value="Carpentry">Carpentry</option>
+                                <option value="Cleaning">Cleaning</option>
+                                <option value="Security">Security</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Priority *</label>
+                            <select id="priority" required>
+                                <option value="Low">Low</option>
+                                <option value="Medium">Medium</option>
+                                <option value="High">High - Emergency</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Description *</label>
+                        <textarea id="requestDesc" placeholder="Describe the issue in detail..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Submit Request</button>
+                </form>
+            </div>
+
+            <div class="card">
+                <h2><span class="icon">📋</span> Service Requests</h2>
+                <div id="requestsList">
+                    <div class="empty-state">
+                        <div class="icon">🔧</div>
+                        <p>No service requests</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Visitors Section (NEW) -->
+        <div id="visitors" class="section">
+            <div class="card">
+                <h2><span class="icon">🚶</span> Register Visitor</h2>
+                <form id="visitorForm" onsubmit="addVisitor(event)">
+                    <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));">
+                        <div class="form-group">
+                            <label>Visitor Name *</label>
+                            <input type="text" id="visitorName" placeholder="Full name" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Phone Number</label>
+                            <input type="tel" id="visitorPhone" placeholder="Contact number">
+                        </div>
+                        <div class="form-group">
+                            <label>Visiting Flat *</label>
+                            <select id="visitorFlat" required>
+                                <option value="">Choose flat...</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Person to Meet</label>
+                            <input type="text" id="visitorPerson" placeholder="Resident name">
+                        </div>
+                        <div class="form-group">
+                            <label>Purpose *</label>
+                            <select id="visitorPurpose" required>
+                                <option value="Personal">Personal Visit</option>
+                                <option value="Delivery">Delivery</option>
+                                <option value="Service">Service/Maintenance</option>
+                                <option value="Sales">Sales/Marketing</option>
+                                <option value="Interview">Interview</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Entry Time</label>
+                            <input type="datetime-local" id="entryTime">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Vehicle Number (if any)</label>
+                        <input type="text" id="vehicleNumber" placeholder="e.g., MH-01-AB-1234">
+                    </div>
+                    <button type="submit" class="btn btn-primary">Register Entry</button>
+                </form>
+            </div>
+
+            <div class="card">
+                <h2><span class="icon">📋</span> Today's Visitors</h2>
+                <div class="filter-bar">
+                    <select id="visitorFilter" onchange="renderVisitors()">
+                        <option value="all">All Visitors</option>
+                        <option value="inside">Currently Inside</option>
+                        <option value="exited">Exited</option>
+                    </select>
+                    <input type="date" id="visitorDateFilter" onchange="renderVisitors()">
+                </div>
+                <div id="visitorsList">
+                    <div class="empty-state">
+                        <div class="icon">🚶</div>
+                        <p>No visitors registered today</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Meetings Section -->
+        <div id="meetings" class="section">
+            <div class="card">
+                <h2><span class="icon">📅</span> Schedule Meeting</h2>
+                <form id="meetingForm" onsubmit="addMeeting(event)">
+                    <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));">
+                        <div class="form-group">
+                            <label>Meeting Title *</label>
+                            <input type="text" id="meetingTitle" placeholder="e.g., Annual General Meeting" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Date & Time *</label>
+                            <input type="datetime-local" id="meetingDate" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Location</label>
+                            <input type="text" id="meetingLocation" placeholder="e.g., Community Hall">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Agenda</label>
+                        <textarea id="meetingAgenda" placeholder="Meeting agenda items..."></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Schedule Meeting</button>
+                </form>
+            </div>
+
+            <div class="card">
+                <h2><span class="icon">📋</span> Upcoming Meetings</h2>
+                <div id="meetingsList">
+                    <div class="empty-state">
+                        <div class="icon">📅</div>
+                        <p>No meetings scheduled</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Data Storage (in-memory with localStorage backup)
+        let data = {
+            flats: JSON.parse(localStorage.getItem('apartment_flats') || '[]'),
+            maintenance: JSON.parse(localStorage.getItem('apartment_maintenance') || '[]'),
+            requests: JSON.parse(localStorage.getItem('apartment_requests') || '[]'),
+            meetings: JSON.parse(localStorage.getItem('apartment_meetings') || '[]'),
+            transactions: JSON.parse(localStorage.getItem('apartment_transactions') || '[]'),
+            visitors: JSON.parse(localStorage.getItem('apartment_visitors') || '[]')
+        };
+
+        // Save to localStorage
+        function saveData() {
+            localStorage.setItem('apartment_flats', JSON.stringify(data.flats));
+            localStorage.setItem('apartment_maintenance', JSON.stringify(data.maintenance));
+            localStorage.setItem('apartment_requests', JSON.stringify(data.requests));
+            localStorage.setItem('apartment_meetings', JSON.stringify(data.meetings));
+            localStorage.setItem('apartment_transactions', JSON.stringify(data.transactions));
+            localStorage.setItem('apartment_visitors', JSON.stringify(data.visitors));
+        }
+
+        // Navigation
+        function showSection(sectionId) {
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById(sectionId).classList.add('active');
+            event.target.classList.add('active');
+
+            if (sectionId === 'dashboard') updateDashboard();
+            if (sectionId === 'flats') renderFlats();
+            if (sectionId === 'maintenance') renderMaintenance();
+            if (sectionId === 'expenses') { renderTransactions(); updateExpenseSummary(); }
+            if (sectionId === 'requests') renderRequests();
+            if (sectionId === 'visitors') renderVisitors();
+            if (sectionId === 'meetings') renderMeetings();
+        }
+
+        // Add Flat
+        function addFlat(e) {
+            e.preventDefault();
+            const flat = {
+                id: Date.now(),
+                number: document.getElementById('flatNumber').value,
+                owner: document.getElementById('ownerName').value,
+                contact: document.getElementById('contactNumber').value,
+                email: document.getElementById('email').value,
+                type: document.getElementById('flatType').value,
+                maintenance: parseFloat(document.getElementById('maintenanceAmount').value) || 3000
+            };
+            data.flats.push(flat);
+            saveData();
+            document.getElementById('flatForm').reset();
+            renderFlats();
+            updateFlatSelects();
+            alert('Flat added successfully!');
+        }
+
+        // Render Flats
+        function renderFlats() {
+            const container = document.getElementById('flatsList');
+            if (data.flats.length === 0) {
+                container.innerHTML = '<div class="empty-state"><div class="icon">🏠</div><p>No flats added yet</p></div>';
+                return;
+            }
+            container.innerHTML = data.flats.map(flat => `
+                <div class="flat-card">
+                    <h3>Flat ${flat.number}</h3>
+                    <div class="flat-info">👤 ${flat.owner}</div>
+                    <div class="flat-info">📞 ${flat.contact || 'N/A'}</div>
+                    <div class="flat-info">📧 ${flat.email || 'N/A'}</div>
+                    <div class="flat-info">🏠 ${flat.type}</div>
+                    <div class="flat-info">💰 Maintenance: ₹${flat.maintenance}/month</div>
+                    <div class="action-btns">
+                        <button class="btn btn-danger" onclick="deleteFlat(${flat.id})">Delete</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function deleteFlat(id) {
+            if (confirm('Delete this flat?')) {
+                data.flats = data.flats.filter(f => f.id !== id);
+                saveData();
+                renderFlats();
+                updateFlatSelects();
+            }
+        }
+
+        // Update dropdown selects
+        function updateFlatSelects() {
+            const options = data.flats.map(f => `<option value="${f.number}">${f.number} - ${f.owner}</option>`).join('');
+            document.getElementById('billFlat').innerHTML = '<option value="">Choose flat...</option>' + options;
+            document.getElementById('requestFlat').innerHTML = '<option value="">Choose flat...</option>' + options;
+            document.getElementById('visitorFlat').innerHTML = '<option value="">Choose flat...</option>' + options;
+        }
+
+        // Generate Maintenance Bill
+        function generateBill(e) {
+            e.preventDefault();
+            const bill = {
+                id: Date.now(),
+                flat: document.getElementById('billFlat').value,
+                month: document.getElementById('billMonth').value,
+                amount: parseFloat(document.getElementById('billAmount').value),
+                dueDate: document.getElementById('dueDate').value,
+                status: 'Pending',
+                paidDate: null
+            };
+            data.maintenance.push(bill);
+            saveData();
+            document.getElementById('billForm').reset();
+            renderMaintenance();
+            alert('Bill generated successfully!');
+        }
+
+        // Render Maintenance
+        function renderMaintenance() {
+            const container = document.getElementById('maintenanceList');
+            if (data.maintenance.length === 0) {
+                container.innerHTML = '<div class="empty-state"><div class="icon">📋</div><p>No maintenance records</p></div>';
+                return;
+            }
+            container.innerHTML = data.maintenance.map(bill => `
+                <div class="request-item">
+                    <div class="request-header">
+                        <span class="request-type">Flat ${bill.flat}</span>
+                        <span class="status-badge status-${bill.status.toLowerCase()}">${bill.status}</span>
+                    </div>
+                    <div class="flat-info">📅 ${bill.month} | 💰 ₹${bill.amount}</div>
+                    <div class="flat-info">Due: ${bill.dueDate || 'N/A'}</div>
+                    ${bill.status === 'Pending' ? `
+                        <div class="action-btns">
+                            <button class="btn btn-success" onclick="markPaid(${bill.id})">Mark Paid</button>
+                        </div>
+                    ` : `<div class="flat-info" style="color: green;">✓ Paid on ${bill.paidDate}</div>`}
+                </div>
+            `).join('');
+        }
+
+        function markPaid(id) {
+            const bill = data.maintenance.find(b => b.id === id);
+            if (bill) {
+                bill.status = 'Paid';
+                bill.paidDate = new Date().toLocaleDateString();
+                saveData();
+                renderMaintenance();
+                updateDashboard();
+            }
+        }
+
+        // EXPENSE TRACKING (NEW)
+        function toggleTransFields() {
+            const type = document.getElementById('transType').value;
+            const catGroup = document.getElementById('expenseCategory').parentElement;
+            const incGroup = document.getElementById('incomeCategoryGroup');
+
+            if (type === 'income') {
+                catGroup.style.display = 'none';
+                document.getElementById('expenseCategory').removeAttribute('required');
+                incGroup.style.display = 'block';
+                document.getElementById('incomeCategory').setAttribute('required', 'required');
+            } else {
+                catGroup.style.display = 'block';
+                document.getElementById('expenseCategory').setAttribute('required', 'required');
+                incGroup.style.display = 'none';
+                document.getElementById('incomeCategory').removeAttribute('required');
+            }
+        }
+
+        function addTransaction(e) {
+            e.preventDefault();
+            const type = document.getElementById('transType').value;
+            const category = type === 'income' ? document.getElementById('incomeCategory').value : document.getElementById('expenseCategory').value;
+
+            const trans = {
+                id: Date.now(),
+                type: type,
+                category: category,
+                amount: parseFloat(document.getElementById('transAmount').value),
+                date: document.getElementById('transDate').value,
+                paymentMethod: document.getElementById('paymentMethod').value,
+                description: document.getElementById('transDesc').value
+            };
+            data.transactions.push(trans);
+            saveData();
+            document.getElementById('expenseForm').reset();
+            toggleTransFields();
+            renderTransactions();
+            updateExpenseSummary();
+            alert('Transaction recorded successfully!');
+        }
+
+        function renderTransactions() {
+            const container = document.getElementById('expenseList');
+            const filterType = document.getElementById('filterType').value;
+            const filterCat = document.getElementById('filterCategory').value;
+            const filterMonth = document.getElementById('filterMonth').value;
+
+            let filtered = data.transactions;
+
+            if (filterType !== 'all') filtered = filtered.filter(t => t.type === filterType);
+            if (filterCat !== 'all') filtered = filtered.filter(t => t.category === filterCat);
+            if (filterMonth) filtered = filtered.filter(t => t.date.startsWith(filterMonth));
+
+            // Sort by date desc
+            filtered.sort((a, b) => new Date(b.date) - new Date(a.date));
+
+            if (filtered.length === 0) {
+                container.innerHTML = '<div class="empty-state"><div class="icon">📈</div><p>No transactions found</p></div>';
+                return;
+            }
+
+            container.innerHTML = filtered.map(t => `
+                <div class="request-item ${t.type === 'income' ? 'income-card' : 'expense-card'}">
+                    <div class="request-header">
+                        <span class="request-type">${t.category}</span>
+                        <span style="font-weight: bold; color: ${t.type === 'income' ? '#38a169' : '#e53e3e'}">
+                            ${t.type === 'income' ? '+' : '-'} ₹${t.amount}
+                        </span>
+                    </div>
+                    <div class="flat-info">📅 ${t.date} | 💳 ${t.paymentMethod}</div>
+                    <div class="flat-info">${t.description || 'No description'}</div>
+                    <div class="action-btns">
+                        <button class="btn btn-danger" onclick="deleteTransaction(${t.id})">Delete</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function deleteTransaction(id) {
+            if (confirm('Delete this transaction?')) {
+                data.transactions = data.transactions.filter(t => t.id !== id);
+                saveData();
+                renderTransactions();
+                updateExpenseSummary();
+            }
+        }
+
+        function updateExpenseSummary() {
+            const income = data.transactions.filter(t => t.type === 'income').reduce((sum, t) => sum + t.amount, 0);
+            const expense = data.transactions.filter(t => t.type === 'expense').reduce((sum, t) => sum + t.amount, 0);
+            const balance = income - expense;
+
+            document.getElementById('totalIncome').textContent = '₹' + income.toLocaleString();
+            document.getElementById('totalExpense').textContent = '₹' + expense.toLocaleString();
+            document.getElementById('netBalance').textContent = '₹' + balance.toLocaleString();
+            document.getElementById('netBalance').style.color = balance >= 0 ? '#48bb78' : '#f56565';
+
+            // Update month expenses for dashboard
+            const currentMonth = new Date().toISOString().slice(0, 7);
+            const monthExp = data.transactions
+                .filter(t => t.type === 'expense' && t.date.startsWith(currentMonth))
+                .reduce((sum, t) => sum + t.amount, 0);
+            document.getElementById('monthExpenses').textContent = '₹' + monthExp.toLocaleString();
+        }
+
+        // VISITOR MANAGEMENT (NEW)
+        function addVisitor(e) {
+            e.preventDefault();
+            const entry = document.getElementById('entryTime').value || new Date().toISOString();
+
+            const visitor = {
+                id: Date.now(),
+                name: document.getElementById('visitorName').value,
+                phone: document.getElementById('visitorPhone').value,
+                flat: document.getElementById('visitorFlat').value,
+                person: document.getElementById('visitorPerson').value,
+                purpose: document.getElementById('visitorPurpose').value,
+                vehicle: document.getElementById('vehicleNumber').value,
+                entryTime: entry,
+                exitTime: null,
+                status: 'Inside'
+            };
+            data.visitors.push(visitor);
+            saveData();
+            document.getElementById('visitorForm').reset();
+            document.getElementById('entryTime').value = new Date().toISOString().slice(0, 16);
+            renderVisitors();
+            updateDashboard();
+            alert('Visitor registered successfully!');
+        }
+
+        function renderVisitors() {
+            const container = document.getElementById('visitorsList');
+            const filter = document.getElementById('visitorFilter').value;
+            const dateFilter = document.getElementById('visitorDateFilter').value || new Date().toISOString().slice(0, 10);
+
+            let filtered = data.visitors.filter(v => v.entryTime.startsWith(dateFilter));
+            if (filter === 'inside') filtered = filtered.filter(v => v.status === 'Inside');
+            if (filter === 'exited') filtered = filtered.filter(v => v.status === 'Exited');
+
+            // Sort by entry time desc
+            filtered.sort((a, b) => new Date(b.entryTime) - new Date(a.entryTime));
+
+            if (filtered.length === 0) {
+                container.innerHTML = '<div class="empty-state"><div class="icon">🚶</div><p>No visitors found</p></div>';
+                return;
+            }
+
+            container.innerHTML = filtered.map(v => `
+                <div class="request-item visitor-card">
+                    <div class="request-header">
+                        <span class="request-type">${v.name}</span>
+                        <span class="status-badge ${v.status === 'Inside' ? 'visitor-in' : 'visitor-out'}">${v.status}</span>
+                    </div>
+                    <div class="flat-info">🏠 Visiting: Flat ${v.flat} (${v.person || 'Unknown'})</div>
+                    <div class="flat-info">🎯 Purpose: ${v.purpose}</div>
+                    ${v.phone ? `<div class="flat-info">📞 ${v.phone}</div>` : ''}
+                    ${v.vehicle ? `<div class="flat-info">🚗 Vehicle: ${v.vehicle}</div>` : ''}
+                    <div class="flat-info">⏰ Entry: ${new Date(v.entryTime).toLocaleString()}</div>
+                    ${v.exitTime ? `<div class="flat-info">🚪 Exit: ${new Date(v.exitTime).toLocaleString()}</div>` : ''}
+                    ${v.status === 'Inside' ? `
+                        <div class="action-btns">
+                            <button class="btn btn-success" onclick="markExit(${v.id})">Mark Exit</button>
+                        </div>
+                    ` : ''}
+                </div>
+            `).join('');
+        }
+
+        function markExit(id) {
+            const visitor = data.visitors.find(v => v.id === id);
+            if (visitor) {
+                visitor.status = 'Exited';
+                visitor.exitTime = new Date().toISOString();
+                saveData();
+                renderVisitors();
+                updateDashboard();
+            }
+        }
+
+        // Add Service Request
+        function addRequest(e) {
+            e.preventDefault();
+            const request = {
+                id: Date.now(),
+                flat: document.getElementById('requestFlat').value,
+                type: document.getElementById('serviceType').value,
+                priority: document.getElementById('priority').value,
+                description: document.getElementById('requestDesc').value,
+                status: 'Pending',
+                date: new Date().toLocaleString()
+            };
+            data.requests.push(request);
+            saveData();
+            document.getElementById('requestForm').reset();
+            renderRequests();
+            alert('Request submitted successfully!');
+        }
+
+        // Render Requests
+        function renderRequests() {
+            const container = document.getElementById('requestsList');
+            if (data.requests.length === 0) {
+                container.innerHTML = '<div class="empty-state"><div class="icon">🔧</div><p>No service requests</p></div>';
+                return;
+            }
+            container.innerHTML = data.requests.map(req => `
+                <div class="request-item">
+                    <div class="request-header">
+                        <span class="request-type">${req.type} - Flat ${req.flat}</span>
+                        <span class="priority priority-${req.priority.toLowerCase()}">${req.priority}</span>
+                    </div>
+                    <div class="flat-info">📝 ${req.description}</div>
+                    <div class="flat-info">📅 ${req.date}</div>
+                    <div class="flat-info">Status: <strong>${req.status}</strong></div>
+                    ${req.status === 'Pending' ? `
+                        <div class="action-btns">
+                            <button class="btn btn-warning" onclick="updateRequest(${req.id}, 'In Progress')">Start Work</button>
+                            <button class="btn btn-success" onclick="updateRequest(${req.id}, 'Completed')">Complete</button>
+                        </div>
+                    ` : ''}
+                </div>
+            `).join('');
+        }
+
+        function updateRequest(id, status) {
+            const req = data.requests.find(r => r.id === id);
+            if (req) {
+                req.status = status;
+                saveData();
+                renderRequests();
+            }
+        }
+
+        // Add Meeting
+        function addMeeting(e) {
+            e.preventDefault();
+            const meeting = {
+                id: Date.now(),
+                title: document.getElementById('meetingTitle').value,
+                date: document.getElementById('meetingDate').value,
+                location: document.getElementById('meetingLocation').value,
+                agenda: document.getElementById('meetingAgenda').value
+            };
+            data.meetings.push(meeting);
+            saveData();
+            document.getElementById('meetingForm').reset();
+            renderMeetings();
+            alert('Meeting scheduled successfully!');
+        }
+
+        // Render Meetings
+        function renderMeetings() {
+            const container = document.getElementById('meetingsList');
+            if (data.meetings.length === 0) {
+                container.innerHTML = '<div class="empty-state"><div class="icon">📅</div><p>No meetings scheduled</p></div>';
+                return;
+            }
+            const sorted = data.meetings.sort((a, b) => new Date(a.date) - new Date(b.date));
+            container.innerHTML = sorted.map(m => `
+                <div class="meeting-item">
+                    <div class="meeting-date">📅 ${new Date(m.date).toLocaleString()}</div>
+                    <h3>${m.title}</h3>
+                    <div class="flat-info">📍 ${m.location || 'TBD'}</div>
+                    <div class="flat-info">📝 ${m.agenda || 'No agenda set'}</div>
+                    <div class="action-btns">
+                        <button class="btn btn-danger" onclick="deleteMeeting(${m.id})">Cancel</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function deleteMeeting(id) {
+            if (confirm('Cancel this meeting?')) {
+                data.meetings = data.meetings.filter(m => m.id !== id);
+                saveData();
+                renderMeetings();
+            }
+        }
+
+        // Update Dashboard
+        function updateDashboard() {
+            document.getElementById('totalFlats').textContent = data.flats.length;
+            document.getElementById('totalResidents').textContent = data.flats.length;
+            document.getElementById('pendingRequests').textContent = data.requests.filter(r => r.status === 'Pending').length;
+
+            const totalBills = data.maintenance.length;
+            const paidBills = data.maintenance.filter(b => b.status === 'Paid').length;
+            const rate = totalBills > 0 ? Math.round((paidBills / totalBills) * 100) : 0;
+            document.getElementById('collectionRate').textContent = rate + '%';
+
+            // Today's visitors
+            const today = new Date().toISOString().slice(0, 10);
+            const todayVisitors = data.visitors.filter(v => v.entryTime.startsWith(today)).length;
+            document.getElementById('todayVisitors').textContent = todayVisitors;
+
+            // Month expenses
+            const currentMonth = new Date().toISOString().slice(0, 7);
+            const monthExp = data.transactions
+                .filter(t => t.type === 'expense' && t.date.startsWith(currentMonth))
+                .reduce((sum, t) => sum + t.amount, 0);
+            document.getElementById('monthExpenses').textContent = '₹' + monthExp.toLocaleString();
+
+            // Recent activity
+            const recent = [
+                ...data.visitors.slice(-3).map(v => `🚶 Visitor: ${v.name} visited Flat ${v.flat}`),
+                ...data.requests.slice(-3).map(r => `🔧 New ${r.type} request from Flat ${r.flat}`),
+                ...data.transactions.slice(-3).map(t => `💰 ${t.type === 'income' ? 'Income' : 'Expense'}: ₹${t.amount} for ${t.category}`),
+                ...data.maintenance.slice(-3).map(m => `💵 Maintenance ${m.status === 'Paid' ? 'paid' : 'billed'} for Flat ${m.flat}`),
+                ...data.meetings.slice(-2).map(m => `📅 Meeting scheduled: ${m.title}`)
+            ].slice(0, 6);
+
+            document.getElementById('recentActivity').innerHTML = recent.length > 0 
+                ? recent.map(a => `<div class="request-item">${a}</div>`).join('')
+                : '<div class="empty-state"><div class="icon">📋</div><p>No recent activity</p></div>';
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            updateFlatSelects();
+            updateDashboard();
+
+            // Set default dates
+            const now = new Date();
+            document.getElementById('billMonth').value = now.toISOString().slice(0, 7);
+            document.getElementById('transDate').value = now.toISOString().slice(0, 10);
+            document.getElementById('entryTime').value = now.toISOString().slice(0, 16);
+            document.getElementById('visitorDateFilter').value = now.toISOString().slice(0, 10);
+
+            // Populate category filter
+            const categories = [...new Set(data.transactions.map(t => t.category))];
+            const catFilter = document.getElementById('filterCategory');
+            categories.forEach(c => {
+                const opt = document.createElement('option');
+                opt.value = c;
+                opt.textContent = c;
+                catFilter.appendChild(opt);
+            });
+        });
+    </script>
+</body>
+</html>
